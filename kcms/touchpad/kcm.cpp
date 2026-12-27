@@ -11,7 +11,7 @@
 #include "logging.h"
 #include "touchpadmoduledata.h"
 
-#include <KLocalizedContext>
+#include <KLocalizedQmlContext>
 #include <KLocalizedString>
 #include <KPluginFactory>
 
@@ -187,6 +187,5 @@ void KCMTouchpad::setHotplugMessage(const Message &message)
         Q_EMIT hotplugMessageChanged();
     }
 }
-
-#include "kcm.moc"
 #include "moc_kcm.cpp"
+#include "kcm.moc"

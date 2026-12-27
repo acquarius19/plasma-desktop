@@ -7,6 +7,7 @@
 #include "inputdevice.h"
 
 #include <QList>
+#include <QDBusConnection>
 
 namespace KWinDevices
 {
@@ -14,6 +15,7 @@ namespace KWinDevices
 InputDevice::InputDevice(const QString &dbusName, QObject *parent)
     : QObject(parent)
 {
+#if defined(HAVE_KWIN_INPUTDEVICE_INTERFACE) && HAVE_KWIN_INPUTDEVICE_INTERFACE
     m_iface = std::make_unique<OrgKdeKWinInputDeviceInterface>(QStringLiteral("org.kde.KWin"),
                                                                QStringLiteral("/org/kde/KWin/InputDevice/") + dbusName,
                                                                QDBusConnection::sessionBus(),
@@ -30,6 +32,9 @@ InputDevice::InputDevice(const QString &dbusName, QObject *parent)
     connect(this, &InputDevice::pressureRangeMaxChanged, this, &InputDevice::needsSaveChanged);
     connect(this, &InputDevice::relativeChanged, this, &InputDevice::needsSaveChanged);
     connect(m_iface.get(), &OrgKdeKWinInputDeviceInterface::currentModesChanged, this, &InputDevice::currentModesChanged);
+#else
+    Q_UNUSED(dbusName);
+#endif
 }
 
 void InputDevice::save()

@@ -455,12 +455,12 @@ void PagerModel::refresh()
 }
 
 void PagerModel::moveWindow(const QModelIndex &index,
-                            double x,
-                            double y,
+                            double /*x*/,
+                            double /*y*/,
                             const QVariant &targetItemId,
                             const QVariant &sourceItemId,
-                            qreal widthScaleFactor,
-                            qreal heightScaleFactor)
+                            qreal /*widthScaleFactor*/,
+                            qreal /*heightScaleFactor*/)
 {
     const auto taskModelIndex = static_cast<const WindowModel *>(index.model())->mapToSource(index);
     const bool isOnAllDesktops = index.data(TaskManager::AbstractTasksModel::IsOnAllVirtualDesktops).toBool();
@@ -531,12 +531,16 @@ void PagerModel::drop(QMimeData *mimeData, int modifiers, const QVariant &itemId
         }
         return indices;
     };
+    Q_UNUSED(findWindows);
+    Q_UNUSED(findWindows);
 
     bool ok = false;
     QList<QModelIndex> indices;
+#if defined(WITH_WAYLAND) && WITH_WAYLAND
     if (KWindowSystem::isPlatformWayland()) {
         indices = findWindows(TaskManager::WaylandTasksModel::winIdsFromMimeData(mimeData, &ok));
     }
+#endif
     if (!ok) {
         return;
     }

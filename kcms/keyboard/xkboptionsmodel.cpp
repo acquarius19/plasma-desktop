@@ -199,7 +199,7 @@ bool XkbOptionsModel::setData(const QModelIndex &index, const QVariant &value, i
         return false;
     }
 
-    if (role != Roles::CheckedRole || !value.canConvert(QMetaType::Bool)) {
+    if (role != Roles::CheckedRole || !value.canConvert(QMetaType::fromType<bool>())) {
         return false;
     }
 
@@ -235,4 +235,3 @@ bool XkbOptionsModel::setData(const QModelIndex &index, const QVariant &value, i
 }
 
 #include "moc_xkboptionsmodel.cpp"
-#include "xkboptionsmodel.moc"

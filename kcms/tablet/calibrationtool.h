@@ -10,6 +10,7 @@
 #include <QString>
 
 #include "inputdevice.h"
+#include <QTimer>
 
 struct ca_context;
 

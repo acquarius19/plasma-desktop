@@ -263,6 +263,6 @@ void KCMSplashScreen::defaults()
         m_model->item(i)->setData(false, Roles::PendingDeletionRole);
     }
 }
+#include "moc_kcm.cpp"
 
 #include "kcm.moc"
-#include "moc_kcm.cpp"

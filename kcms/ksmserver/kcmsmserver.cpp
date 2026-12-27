@@ -165,7 +165,6 @@ void SMServerConfig::save()
     KQuickManagedConfigModule::save();
     Q_EMIT ksmserverSettingsChanged();
 }
+#include "moc_kcmsmserver.cpp"
 
 #include "kcmsmserver.moc"
-
-#include "moc_kcmsmserver.cpp"

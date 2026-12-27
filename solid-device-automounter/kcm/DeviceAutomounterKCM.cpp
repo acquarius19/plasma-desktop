@@ -189,7 +189,6 @@ void DeviceAutomounterKCM::loadLayout()
     deviceView->setExpanded(m_devices->index(DeviceModel::RowAttached, 0), LayoutSettings::attachedExpanded());
     deviceView->setExpanded(m_devices->index(DeviceModel::RowDetached, 0), LayoutSettings::detachedExpanded());
 }
+#include "moc_DeviceAutomounterKCM.cpp"
 
 #include "DeviceAutomounterKCM.moc"
-
-#include "moc_DeviceAutomounterKCM.cpp"

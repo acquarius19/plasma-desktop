@@ -5,11 +5,17 @@
 */
 
 #include "tabletevents.h"
+#if defined(WITH_WAYLAND) && WITH_WAYLAND
 #include "qwayland-tablet-v2.h"
+#endif
 #include <QQuickWindow>
+#if defined(WITH_WAYLAND) && WITH_WAYLAND
 #include <QWaylandClientExtensionTemplate>
+#endif
 #include <qguiapplication.h>
+#if defined(WITH_WAYLAND) && WITH_WAYLAND
 #include <qtwaylandclientversion.h>
+#endif
 
 class TabletPadDial : public QObject, public QtWayland::zwp_tablet_pad_dial_v2
 {

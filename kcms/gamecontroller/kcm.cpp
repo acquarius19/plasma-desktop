@@ -77,7 +77,6 @@ void KCMGameController::setPluginEnabled(bool enabled)
     QDBusConnection::sessionBus().asyncCall(message);
     Q_EMIT pluginEnabledChanged();
 }
+#include "moc_kcm.cpp"
 
 #include "kcm.moc"
-
-#include "moc_kcm.cpp"

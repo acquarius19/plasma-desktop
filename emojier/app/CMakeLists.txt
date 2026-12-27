@@ -1,5 +1,5 @@
 add_executable(plasma-emojier emojier.cpp)
-
+target_compile_definitions(plasma-emojier PRIVATE TRANSLATION_DOMAIN="org.kde.plasma.emojier")
 ecm_add_qml_module(plasma-emojier URI org.kde.plasma.emoji.app)
 
 ecm_target_qml_sources(plasma-emojier SOURCES
@@ -12,3 +12,5 @@ target_link_libraries(plasma-emojier PRIVATE Qt::Widgets Qt::Quick KF6::ConfigGu
 install(TARGETS plasma-emojier ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 install(PROGRAMS org.kde.plasma.emojier.desktop DESTINATION ${KDE_INSTALL_DATADIR}/kglobalaccel)
 install(PROGRAMS org.kde.plasma.emojier.desktop DESTINATION ${KDE_INSTALL_APPDIR} )
+target_include_directories(plasma-emojier PRIVATE /usr/include/KF6/KI18nQml)
+target_link_libraries(plasma-emojier PRIVATE /usr/lib64/libKF6I18nQml.so)

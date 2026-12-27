@@ -181,7 +181,7 @@ bool KNetAttach::validateCurrentPage()
             KConfig config(QStringLiteral("kio_ftprc"));
             KConfigGroup cg(&config, _host->text().trimmed());
             cg.writeEntry("Charset", KCharsets::charsets()->encodingForName(_encoding->currentText()));
-            config.sync();
+            config.syncNow();
         } else if (_type == QLatin1String("SMB")) {
             url.setScheme(QStringLiteral("smb"));
         } else { // recent
@@ -224,7 +224,7 @@ bool KNetAttach::validateCurrentPage()
             desktopFile.writeEntry("Type", "Link");
             desktopFile.writeEntry("URL", url.toDisplayString());
             desktopFile.writeEntry("Charset", QUrlQuery(url).queryItemValue(QStringLiteral("charset")));
-            desktopFile.sync();
+            desktopFile.syncNow();
             org::kde::KDirNotify::emitFilesAdded(QUrl(QStringLiteral("remote:/")));
         }
 
@@ -253,7 +253,7 @@ bool KNetAttach::validateCurrentPage()
                 recent.writeEntry("Port", _port->value());
             }
             recent.writeEntry("Type", _type);
-            recent.sync();
+            recent.syncNow();
         }
     }
     return true;

@@ -13,9 +13,12 @@
 
 #include <utility>
 
+#include <QDBusConnection>
 #include <QDBusMessage>
 
+#if defined(HAVE_KWIN_INPUTDEVICE_INTERFACE) && HAVE_KWIN_INPUTDEVICE_INTERFACE
 #include "InputDevice_interface.h"
+#endif
 #include "inputdevice.h"
 #include "kwindevices-logging.h"
 
@@ -38,10 +41,12 @@ DevicesModel::DevicesModel(DevicesModel::Kind kind, const QVariantMap &filters, 
     , m_kind(kind)
     , m_filters(filters)
 {
+#if defined(HAVE_KWIN_INPUTDEVICE_INTERFACE) && HAVE_KWIN_INPUTDEVICE_INTERFACE
     QDBusConnection::sessionBus()
         .connect(g_kwinService, g_kwinInputDevicePath, g_kwinInputDeviceManagerInterface, u"deviceAdded"_s, this, SLOT(onDeviceAdded(QString)));
     QDBusConnection::sessionBus()
         .connect(g_kwinService, g_kwinInputDevicePath, g_kwinInputDeviceManagerInterface, u"deviceRemoved"_s, this, SLOT(onDeviceRemoved(QString)));
+#endif
 
     QString listMethod;
     switch (kind) {
@@ -68,6 +73,7 @@ DevicesModel::DevicesModel(DevicesModel::Kind kind, const QVariantMap &filters, 
     for (const QString &sysName : deviceSysNames) {
         bool relevantDevice = true;
         if (!m_filters.isEmpty()) {
+            #if defined(HAVE_KWIN_INPUTDEVICE_INTERFACE) && HAVE_KWIN_INPUTDEVICE_INTERFACE
             org::kde::KWin::InputDevice deviceIface{g_kwinService, g_kwinInputDevicePath + '/'_L1 + sysName, QDBusConnection::sessionBus()};
             for (const auto &[key, value] : std::as_const(m_filters).asKeyValueRange()) {
                 if (deviceIface.property(qUtf8Printable(key)) != value) {
@@ -75,6 +81,10 @@ DevicesModel::DevicesModel(DevicesModel::Kind kind, const QVariantMap &filters, 
                     break;
                 }
             }
+#else
+            Q_UNUSED(sysName);
+            relevantDevice = false;
+#endif
         }
 
         if (relevantDevice) {
@@ -107,11 +117,16 @@ int DevicesModel::rowCount(const QModelIndex &parent) const
 
 void DevicesModel::onDeviceAdded(const QString &sysName)
 {
+#if !(defined(HAVE_KWIN_INPUTDEVICE_INTERFACE) && HAVE_KWIN_INPUTDEVICE_INTERFACE)
+    Q_UNUSED(sysName);
+    return;
+#endif
     const int index = m_deviceSysNames.indexOf(sysName);
     if (index > -1) {
         return;
     }
 
+    #if defined(HAVE_KWIN_INPUTDEVICE_INTERFACE) && HAVE_KWIN_INPUTDEVICE_INTERFACE
     org::kde::KWin::InputDevice deviceIface{g_kwinService, g_kwinInputDevicePath + '/'_L1 + sysName, QDBusConnection::sessionBus()};
 
     switch (m_kind) {
@@ -137,6 +152,10 @@ void DevicesModel::onDeviceAdded(const QString &sysName)
             return;
         }
     }
+#else
+    Q_UNUSED(sysName);
+    return;
+#endif
 
     beginInsertRows({}, m_devices.size(), m_devices.size());
     addDevice(sysName);
@@ -145,6 +164,10 @@ void DevicesModel::onDeviceAdded(const QString &sysName)
 
 void DevicesModel::addDevice(const QString &sysName)
 {
+#if !(defined(HAVE_KWIN_INPUTDEVICE_INTERFACE) && HAVE_KWIN_INPUTDEVICE_INTERFACE)
+    Q_UNUSED(sysName);
+    return;
+#endif
     auto dev = std::make_unique<InputDevice>(sysName, this);
     connect(dev.get(), &InputDevice::needsSaveChanged, this, &DevicesModel::needsSaveChanged);
     qCDebug(LIBKWINDEVICES).nospace() << "Device connected:" << dev->name() << " (" << dev->sysName() << ")";
@@ -169,6 +192,7 @@ void DevicesModel::onDeviceRemoved(const QString &sysName)
     Q_EMIT deviceRemoved(sysName);
 }
 
+#if defined(HAVE_KWIN_INPUTDEVICE_INTERFACE) && HAVE_KWIN_INPUTDEVICE_INTERFACE
 InputDevice *DevicesModel::deviceAt(int row) const
 {
     if (row == -1) {
@@ -177,6 +201,7 @@ InputDevice *DevicesModel::deviceAt(int row) const
 
     return m_devices.at(row).get();
 }
+#endif
 
 QHash<int, QByteArray> DevicesModel::roleNames() const
 {

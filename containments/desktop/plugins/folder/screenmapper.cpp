@@ -59,7 +59,7 @@ ScreenMapper::ScreenMapper(QObject *parent)
         auto config = m_corona->config();
         KConfigGroup group(config, QStringLiteral("ScreenMapping"));
         group.writeEntry(QStringLiteral("screenMapping"), screenMapping());
-        config->sync();
+        config->syncNow();
     });
 
     // used to compress screenMappingChanged signals when addMapping is called multiple times,

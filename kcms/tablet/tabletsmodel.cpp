@@ -7,6 +7,9 @@
 
 #include "tabletsmodel.h"
 
+#include <QDBusConnection>
+#include <QDBusVariant>
+
 #include <utility>
 
 #include "inputdevice.h"

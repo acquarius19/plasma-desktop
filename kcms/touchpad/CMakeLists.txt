@@ -28,12 +28,15 @@ target_link_libraries(kcm_touchpad
     Qt::DBus
     KF6::CoreAddons
     KF6::I18n
+    /usr/lib64/libKF6I18nQml.so
     KF6::KCMUtilsQuick
     KF6::WindowSystem
     kwindevices
 )
 
 install(FILES org.kde.touchpadshortcuts.desktop DESTINATION ${KDE_INSTALL_DATADIR}/kglobalaccel)
+
+target_include_directories(kcm_touchpad PRIVATE /usr/include/KF6/KI18nQml)
 
 ecm_qt_install_logging_categories(
     EXPORT kcm_touchpad

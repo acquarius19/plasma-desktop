@@ -59,10 +59,10 @@ int main(int argc, char *argv[])
             if (!vConfig.hasKey("Name")) {
                 vConfig.writeEntry("Name", availActions->propertyName(internalType, tValue));
             }
-            vConfig.sync();
+            vConfig.syncNow();
         }
-        tConfig.sync();
-        typeFile.sync();
+        tConfig.syncNow();
+        typeFile.syncNow();
     }
 
     return 0;

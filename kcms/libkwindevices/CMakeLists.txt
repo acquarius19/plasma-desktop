@@ -14,9 +14,14 @@ ecm_qt_declare_logging_category(kwindevices_SRCS
         libkwindevices
 )
 
-qt_add_dbus_interface(kwindevices_SRCS "${KWIN_INPUTDEVICE_INTERFACE}" InputDevice_interface)
+set(HAVE_KWIN_INPUTDEVICE_INTERFACE 0)
+if(WITH_WAYLAND AND KWIN_INPUTDEVICE_INTERFACE AND EXISTS "${KWIN_INPUTDEVICE_INTERFACE}")
+    set(HAVE_KWIN_INPUTDEVICE_INTERFACE 1)
+    qt_add_dbus_interface(kwindevices_SRCS "${KWIN_INPUTDEVICE_INTERFACE}" InputDevice_interface)
+endif()
 
 add_library(kwindevices STATIC ${kwindevices_SRCS} devicesmodel.cpp devicesmodel.h inputdevice.cpp inputdevice.h)
+target_compile_definitions(kwindevices PUBLIC HAVE_KWIN_INPUTDEVICE_INTERFACE=$<IF:$<BOOL:${HAVE_KWIN_INPUTDEVICE_INTERFACE}>,1,0>)
 set_property(TARGET kwindevices PROPERTY POSITION_INDEPENDENT_CODE ON)
 target_link_libraries(kwindevices
     Qt::Core

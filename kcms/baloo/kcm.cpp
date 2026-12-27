@@ -120,6 +120,5 @@ QString ServerConfigModule::prettyIndexFileSize()
 {
     return KFormat().formatByteSize(rawIndexFileSize());
 }
-
-#include "kcm.moc"
 #include "moc_kcm.cpp"
+#include "kcm.moc"

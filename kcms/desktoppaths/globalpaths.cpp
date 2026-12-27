@@ -38,7 +38,5 @@ bool DesktopPathConfig::isDefaults() const
 {
     return m_data->isDefaults();
 }
-
-#include "globalpaths.moc"
-
 #include "moc_globalpaths.cpp"
+#include "globalpaths.moc"

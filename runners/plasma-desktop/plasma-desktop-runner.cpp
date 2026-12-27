@@ -61,7 +61,6 @@ void PlasmaDesktopRunner::run(const RunnerContext &context, const QueryMatch & /
     auto job = new KIO::CommandLauncherJob(QStringLiteral("plasma-interactiveconsole"), args);
     job->start();
 }
+#include "moc_plasma-desktop-runner.cpp"
 
 #include "plasma-desktop-runner.moc"
-
-#include "moc_plasma-desktop-runner.cpp"

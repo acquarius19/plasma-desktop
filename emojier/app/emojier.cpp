@@ -8,6 +8,61 @@
 #include <KCrash>
 #include <KDBusService>
 #include <KLocalizedString>
+#pragma push_macro("i18n")
+#pragma push_macro("i18nc")
+#pragma push_macro("i18np")
+#pragma push_macro("i18ncp")
+#pragma push_macro("ki18n")
+#pragma push_macro("ki18nc")
+#pragma push_macro("ki18np")
+#pragma push_macro("ki18ncp")
+#pragma push_macro("xi18n")
+#pragma push_macro("xi18nc")
+#pragma push_macro("xi18np")
+#pragma push_macro("xi18ncp")
+#pragma push_macro("kxi18n")
+#pragma push_macro("kxi18nc")
+#pragma push_macro("kxi18np")
+#pragma push_macro("kxi18ncp")
+#pragma push_macro("tr2i18n")
+#pragma push_macro("tr2xi18n")
+#undef i18n
+#undef i18nc
+#undef i18np
+#undef i18ncp
+#undef ki18n
+#undef ki18nc
+#undef ki18np
+#undef ki18ncp
+#undef xi18n
+#undef xi18nc
+#undef xi18np
+#undef xi18ncp
+#undef kxi18n
+#undef kxi18nc
+#undef kxi18np
+#undef kxi18ncp
+#undef tr2i18n
+#undef tr2xi18n
+#include <KLocalizedQmlContext>
+#pragma pop_macro("tr2xi18n")
+#pragma pop_macro("tr2i18n")
+#pragma pop_macro("kxi18ncp")
+#pragma pop_macro("kxi18np")
+#pragma pop_macro("kxi18nc")
+#pragma pop_macro("kxi18n")
+#pragma pop_macro("xi18ncp")
+#pragma pop_macro("xi18np")
+#pragma pop_macro("xi18nc")
+#pragma pop_macro("xi18n")
+#pragma pop_macro("ki18ncp")
+#pragma pop_macro("ki18np")
+#pragma pop_macro("ki18nc")
+#pragma pop_macro("ki18n")
+#pragma pop_macro("i18ncp")
+#pragma pop_macro("i18np")
+#pragma pop_macro("i18nc")
+#pragma pop_macro("i18n")
 #include <KSharedConfig>
 #include <KWindowConfig>
 #include <KWindowSystem>
@@ -78,7 +133,7 @@ int main(int argc, char **argv)
 
     QQmlApplicationEngine engine;
 
-    engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
+    engine.rootContext()->setContextObject(new KLocalizedQmlContext(&engine));
     engine.loadFromModule("org.kde.plasma.emoji.app", "Emojier");
 
     QObject::connect(service, &KDBusService::activateRequested, &engine, [&engine](const QStringList & /*arguments*/, const QString & /*workingDirectory*/) {

@@ -8,6 +8,7 @@
 
 #include <QQuickItem>
 
+#if defined(WITH_WAYLAND) && WITH_WAYLAND
 class TabletEvents : public QQuickItem
 {
     Q_OBJECT
@@ -22,3 +23,5 @@ Q_SIGNALS:
     void toolUp(uint32_t hardware_serial_hi, uint32_t hardware_serial_lo, double x, double y);
     void dialDelta(int value120);
 };
+#endif
+

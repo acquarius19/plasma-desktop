@@ -140,7 +140,7 @@ void KCMKeys::writeScheme(const QUrl &url)
             group.group(component).writeEntry(QStringLiteral("Name"), KDesktopFile(component).desktopGroup().readEntry("Name"));
         }
     }
-    file.sync();
+    file.syncNow();
 }
 
 void KCMKeys::loadScheme(const QUrl &url)
@@ -282,7 +282,7 @@ QString KCMKeys::addCommand(const QString &exec, const QString &name)
     cg.writeEntry("NoDisplay", true);
     cg.writeEntry("StartupNotify", false);
     cg.writeEntry("X-KDE-GlobalAccel-CommandShortcut", true);
-    cg.sync();
+    cg.syncNow();
 
     m_globalAccelModel->addApplication(newPath, exeName);
 
@@ -306,7 +306,7 @@ void KCMKeys::editCommand(const QString &componentName, const QString &name, con
     KConfigGroup cg = desktopFile.desktopGroup();
     cg.writeEntry("Name", name);
     cg.writeEntry("Exec", finalExec);
-    cg.sync();
+    cg.syncNow();
 
     m_globalAccelModel->updateCommandName(componentName);
 }
@@ -426,6 +426,5 @@ void KCMKeys::requestKeySequence(QQuickItem *context, const QModelIndex &index, 
         }
     });
 }
-
-#include "kcm_keys.moc"
 #include "moc_kcm_keys.cpp"
+#include "kcm_keys.moc"

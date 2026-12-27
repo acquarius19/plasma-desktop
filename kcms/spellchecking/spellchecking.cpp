@@ -114,7 +114,5 @@ SpellCheckingSkeleton *SonnetSpellCheckingModule::skeleton() const
 {
     return m_data->settings();
 }
-
-#include "spellchecking.moc"
-
 #include "moc_spellchecking.cpp"
+#include "spellchecking.moc"

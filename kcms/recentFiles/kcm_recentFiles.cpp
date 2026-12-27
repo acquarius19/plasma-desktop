@@ -225,7 +225,5 @@ void RecentFilesKcm::spinKeepHistoryValueChanged(int value)
         d->kcfg_keepHistoryFor->setSuffix(months.subs(value).toString());
     }
 }
-
-#include "kcm_recentFiles.moc"
-
 #include "moc_kcm_recentFiles.cpp"
+#include "kcm_recentFiles.moc"

@@ -207,7 +207,7 @@ void KDEDConfig::save()
         cg.writeEntry("autoload", autoloadEnabled);
     }
 
-    kdedrc.sync();
+    kdedrc.syncNow();
     m_model->refreshAutoloadEnabledSavedState();
     setNeedsSave(false);
 
@@ -239,6 +239,5 @@ void KDEDConfig::defaults()
         m_model->setData(idx, true, ModulesModel::AutoloadEnabledRole);
     }
 }
-
-#include "kcmkded.moc"
 #include "moc_kcmkded.cpp"
+#include "kcmkded.moc"

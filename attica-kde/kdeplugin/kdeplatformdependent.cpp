@@ -174,7 +174,7 @@ void KdePlatformDependent::addDefaultProviderFile(const QUrl &url)
     if (!pathStrings.contains(urlString)) {
         pathStrings.append(urlString);
         group.writeEntry("providerFiles", pathStrings);
-        group.sync();
+        group.syncNow();
         qCDebug(ATTICA_PLUGIN_LOG) << "wrote providers: " << pathStrings;
     }
 }
@@ -199,7 +199,7 @@ void KdePlatformDependent::enableProvider(const QUrl &baseUrl, bool enabled) con
         }
     }
     group.writeEntry("disabledProviders", pathStrings);
-    group.sync();
+    group.syncNow();
 }
 
 bool KdePlatformDependent::isEnabled(const QUrl &baseUrl) const

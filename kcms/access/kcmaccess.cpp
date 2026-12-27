@@ -589,6 +589,5 @@ void KAccessConfig::setScreenReaderEnabled(bool enabled)
     Q_EMIT screenReaderIsDefaultsChanged();
     Q_EMIT settingsChanged();
 }
-
-#include "kcmaccess.moc"
 #include "moc_kcmaccess.cpp"
+#include "kcmaccess.moc"

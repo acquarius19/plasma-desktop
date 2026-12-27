@@ -51,7 +51,9 @@ void PlacesModel::setShowDesktopEntry(bool showDesktopEntry)
     if (m_showDesktopEntry != showDesktopEntry) {
         m_showDesktopEntry = showDesktopEntry;
 
+        beginFilterChange();
         invalidateFilter();
+        endFilterChange();
 
         Q_EMIT showDesktopEntryChanged();
     }

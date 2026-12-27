@@ -62,7 +62,7 @@ void KRunnerSettings::configureClearHistoryButton()
 void KRunnerSettings::deleteAllHistory()
 {
     m_historyConfigGroup.deleteGroup(KConfig::Notify);
-    m_historyConfigGroup.sync();
+    m_historyConfigGroup.syncNow();
     configureClearHistoryButton();
 }
 
@@ -73,7 +73,7 @@ void KRunnerSettings::deleteHistoryGroup(const QString &key)
     }
 
     m_historyConfigGroup.deleteEntry(key, KConfig::Notify);
-    m_historyConfigGroup.sync();
+    m_historyConfigGroup.syncNow();
     configureClearHistoryButton();
 }
 
@@ -86,6 +86,6 @@ void KRunnerSettings::save()
     message.setArguments({QVariant::fromValue(std::move(changes))});
     QDBusConnection::sessionBus().send(message);
 }
+#include "moc_krunnersettings.cpp"
 
 #include "krunnersettings.moc"
-#include "moc_krunnersettings.cpp"

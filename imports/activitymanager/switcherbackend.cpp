@@ -311,7 +311,7 @@ void SwitcherBackend::onCurrentActivityChanged(const QString &id)
         times.writeEntry(m_previousActivity, now);
     }
 
-    times.sync();
+    times.syncNow();
 
     m_previousActivity = id;
 }
@@ -371,7 +371,7 @@ void SwitcherBackend::dropMove(QMimeData *mimeData, const QVariant &activityId)
     drop(mimeData, 0, activityId);
 }
 
-void SwitcherBackend::drop(QMimeData *mimeData, int modifiers, const QVariant &activityId)
+void SwitcherBackend::drop(QMimeData * /*mimeData*/, int /*modifiers*/, const QVariant & /*activityId*/)
 {
     setDropMode(false);
 }
@@ -390,11 +390,13 @@ void SwitcherBackend::setDropMode(bool value)
     }
 }
 
-bool SwitcherBackend::dragContainsWindows(QMimeData *mimeData) const
+bool SwitcherBackend::dragContainsWindows(QMimeData * /*mimeData*/) const
 {
+#if defined(WITH_WAYLAND) && WITH_WAYLAND
     if (KWindowSystem::isPlatformWayland()) {
         return TaskManager::WaylandTasksModel::winIdsFromMimeData(mimeData).count();
     }
+#endif
     return false;
 }
 

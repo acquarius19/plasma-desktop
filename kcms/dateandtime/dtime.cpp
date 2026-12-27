@@ -22,6 +22,55 @@
 #include <QTimeEdit>
 
 #include <KConfig>
+#pragma push_macro("i18n")
+#pragma push_macro("i18nc")
+#pragma push_macro("i18np")
+#pragma push_macro("i18ncp")
+#pragma push_macro("ki18n")
+#pragma push_macro("ki18nc")
+#pragma push_macro("ki18np")
+#pragma push_macro("ki18ncp")
+#pragma push_macro("xi18n")
+#pragma push_macro("xi18nc")
+#pragma push_macro("xi18np")
+#pragma push_macro("xi18ncp")
+#pragma push_macro("kxi18n")
+#pragma push_macro("kxi18nc")
+#pragma push_macro("kxi18np")
+#pragma push_macro("kxi18ncp")
+#undef i18n
+#undef i18nc
+#undef i18np
+#undef i18ncp
+#undef ki18n
+#undef ki18nc
+#undef ki18np
+#undef ki18ncp
+#undef xi18n
+#undef xi18nc
+#undef xi18np
+#undef xi18ncp
+#undef kxi18n
+#undef kxi18nc
+#undef kxi18np
+#undef kxi18ncp
+#include <KLocalizedQmlContext>
+#pragma pop_macro("kxi18ncp")
+#pragma pop_macro("kxi18np")
+#pragma pop_macro("kxi18nc")
+#pragma pop_macro("kxi18n")
+#pragma pop_macro("xi18ncp")
+#pragma pop_macro("xi18np")
+#pragma pop_macro("xi18nc")
+#pragma pop_macro("xi18n")
+#pragma pop_macro("ki18ncp")
+#pragma pop_macro("ki18np")
+#pragma pop_macro("ki18nc")
+#pragma pop_macro("ki18n")
+#pragma pop_macro("i18ncp")
+#pragma pop_macro("i18np")
+#pragma pop_macro("i18nc")
+#pragma pop_macro("i18n")
 #include <KConfigGroup>
 #include <KMessageBox>
 #include <KProcess>
@@ -34,7 +83,6 @@
 #include <QVBoxLayout>
 
 #include <KLocalizedString>
-#include <KLocalizedContext>
 #include <KSvg/Svg>
 
 #include "timedated_interface.h"
@@ -83,7 +131,7 @@ Dtime::Dtime(QWidget *parent)
     tabWidget->tabBar()->setExpanding(true);
 
     auto engine = timezoneViewer->engine();
-    engine->rootContext()->setContextObject(new KLocalizedContext(engine));
+    engine->rootContext()->setContextObject(new KLocalizedQmlContext(engine));
 
     timezoneViewer->rootContext()->setContextProperty("DTime", this);
     timezoneViewer->setSource(QUrl("qrc:/kcm/kcm_clock/main.qml"));

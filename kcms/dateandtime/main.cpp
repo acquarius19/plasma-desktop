@@ -128,7 +128,6 @@ void KclockModule::load()
 
     widget()->setDisabled(false);
 }
+#include "moc_main.cpp"
 
 #include "main.moc"
-
-#include "moc_main.cpp"

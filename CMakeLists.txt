@@ -38,6 +38,7 @@ include(ECMConfiguredInstall)
 
 option(BUILD_DOC "Whether to build the documentation" ON)
 option(BUILD_KCM_TABLET "Build the Tablet KCM" ON)
+option(WITH_WAYLAND "Enable Wayland client support" ON)
 
 find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS
     Quick
@@ -53,8 +54,14 @@ find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS
 
 find_package(Qt6GuiPrivate ${QT_MIN_VERSION} REQUIRED NO_MODULE)
 
+set(HAVE_QT_WAYLAND_CLIENT FALSE)
 if(BUILD_KCM_TABLET)
-    find_package(Qt6WaylandClient ${QT_MIN_VERSION} CONFIG REQUIRED)
+    if(WITH_WAYLAND)
+        find_package(Qt6WaylandClient ${QT_MIN_VERSION} CONFIG)
+        if(Qt6WaylandClient_FOUND)
+            set(HAVE_QT_WAYLAND_CLIENT TRUE)
+        endif()
+    endif()
 endif()
 
 find_package(KF6 ${KF6_MIN_VERSION} REQUIRED COMPONENTS
@@ -80,8 +87,7 @@ find_package(KF6 ${KF6_MIN_VERSION} REQUIRED COMPONENTS
     Package
     IconThemes
     XmlGui
-    Svg
-)
+    Svg)
 
 find_package(Plasma5Support ${PROJECT_DEP_VERSION} REQUIRED)
 find_package(Plasma ${PROJECT_DEP_VERSION} REQUIRED)
@@ -156,17 +162,19 @@ if(BUILD_KCM_TABLET)
         TYPE REQUIRED
         PURPOSE "Required for building Tablet input KCM"
     )
-    find_package(WaylandProtocols 1.44)
-    set_package_properties(WaylandProtocols PROPERTIES
-        TYPE REQUIRED
-        PURPOSE "Collection of Wayland protocols that add functionality not available in the Wayland core protocol"
-        URL "https://gitlab.freedesktop.org/wayland/wayland-protocols/"
-    )
-    find_package(Wayland 1.2)
-    set_package_properties(Wayland PROPERTIES
-        TYPE REQUIRED
-        PURPOSE "Required for building Tablet input KCM"
-    )
+    if(BUILD_KCM_TABLET AND WITH_WAYLAND)
+            find_package(WaylandProtocols 1.44)
+            set_package_properties(WaylandProtocols PROPERTIES
+                TYPE REQUIRED
+                PURPOSE "Collection of Wayland protocols that add functionality not available in the Wayland core protocol"
+                URL "https://gitlab.freedesktop.org/wayland/wayland-protocols/"
+            )
+            find_package(Wayland 1.2)
+            set_package_properties(Wayland PROPERTIES
+                TYPE REQUIRED
+                PURPOSE "Required for building Tablet input KCM"
+            )
+    endif()
     pkg_check_modules(LIBWACOM libwacom REQUIRED IMPORTED_TARGET)
 endif()
 
@@ -180,7 +188,13 @@ find_package(LibKLookAndFeel ${PROJECT_DEP_VERSION} CONFIG REQUIRED)
 find_package(LibKWorkspace ${PROJECT_DEP_VERSION} CONFIG REQUIRED)
 find_package(LibNotificationManager ${PROJECT_DEP_VERSION} CONFIG REQUIRED)
 find_package(LibTaskManager ${PROJECT_DEP_VERSION} CONFIG REQUIRED)
-find_package(KWinDBusInterface CONFIG REQUIRED)
+find_package(KWinDBusInterface CONFIG QUIET)
+if(NOT KWinDBusInterface_FOUND)
+    find_package(KWinX11DBusInterface CONFIG REQUIRED)
+    if(TARGET KWinX11DBusInterface AND NOT TARGET KWinDBusInterface)
+        add_library(KWinDBusInterface ALIAS KWinX11DBusInterface)
+    endif()
+endif()
 find_package(ScreenSaverDBusInterface CONFIG REQUIRED)
 find_package(KRunnerAppDBusInterface CONFIG REQUIRED)
 find_package(KF6ItemModels CONFIG REQUIRED)

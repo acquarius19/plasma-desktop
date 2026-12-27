@@ -24,7 +24,12 @@ void FilterProxyModel::setQuery(const QString &query)
 {
     if (m_query != query) {
         m_query = query;
+        #if QT_VERSION >= QT_VERSION_CHECK(6, 9, 0)
+        beginFilterChange();
+        endFilterChange(QSortFilterProxyModel::Direction::Rows);
+        #else
         invalidateFilter();
+        #endif
         Q_EMIT queryChanged();
     }
 }
@@ -38,7 +43,12 @@ void FilterProxyModel::setStatusFilter(KDEDConfig::ModuleStatus statusFilter)
 {
     if (m_statusFilter != statusFilter) {
         m_statusFilter = statusFilter;
+        #if QT_VERSION >= QT_VERSION_CHECK(6, 9, 0)
+        beginFilterChange();
+        endFilterChange(QSortFilterProxyModel::Direction::Rows);
+        #else
         invalidateFilter();
+        #endif
         Q_EMIT statusFilterChanged();
     }
 }

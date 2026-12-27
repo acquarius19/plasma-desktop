@@ -302,7 +302,9 @@ Tablet::Tablet(QObject *parent, const KPluginMetaData &metaData)
     qmlRegisterType<OutputsModel>("org.kde.plasma.tablet.kcm", 1, 0, "OutputsModel");
     qmlRegisterType<OrientationsModel>("org.kde.plasma.tablet.kcm", 1, 0, "OrientationsModel");
     qmlRegisterType<StylusButtonsModel>("org.kde.plasma.tablet.kcm", 1, 1, "StylusButtonsModel");
+    #if defined(WITH_WAYLAND) && WITH_WAYLAND
     qmlRegisterType<TabletEvents>("org.kde.plasma.tablet.kcm", 1, 1, "TabletEvents");
+    #endif
     qmlRegisterUncreatableType<KWinDevices::InputDevice>("org.kde.plasma.tablet.kcm", 1, 0, "InputDevice", "Access from C++ only");
     qmlRegisterType<CalibrationTool>("org.kde.plasma.tablet.kcm", 1, 1, "CalibrationTool");
     // This looks weird, but the first type here is the value type. The second type is here is just for the enumerations.
@@ -402,13 +404,13 @@ void Tablet::save()
             }
         }
     }
-    generalGroup.sync();
+    generalGroup.syncNow();
     m_unsavedMappings.clear();
 
     const auto cfg = KSharedConfig::openConfig("kcminputrc");
     KConfigGroup tabletGroup = cfg->group(QStringLiteral("Tablet"));
     tabletGroup.writeEntry(QStringLiteral("SyncWithMouse"), m_syncWithMouse, KConfig::Notify);
-    cfg->sync();
+    cfg->syncNow();
 }
 
 void Tablet::defaults()

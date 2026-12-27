@@ -210,7 +210,5 @@ void SolidActions::toggleEditDelete()
         mainUi.PbDeleteAction->setEnabled(false);
     }
 }
-
-#include "SolidActions.moc"
-
 #include "moc_SolidActions.cpp"
+#include "SolidActions.moc"

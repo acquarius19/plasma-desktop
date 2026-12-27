@@ -33,6 +33,6 @@ add_subdirectory(mouse)
 
 add_subdirectory(touchpad)
 
-if(BUILD_KCM_TABLET)
+if(BUILD_KCM_TABLET AND WITH_WAYLAND)
     add_subdirectory(tablet)
 endif()

@@ -166,6 +166,4 @@ void KeyboardConfig::defaults()
     m_layouts.clear();
     m_settings->setDefaults();
 }
-
-#include "keyboard_config.moc"
 #include "moc_keyboard_config.cpp"

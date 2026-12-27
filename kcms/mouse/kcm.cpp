@@ -193,6 +193,5 @@ void KCMMouse::setHotplugMessage(const Message &message)
         Q_EMIT hotplugMessageChanged();
     }
 }
-
-#include "kcm.moc"
 #include "moc_kcm.cpp"
+#include "kcm.moc"

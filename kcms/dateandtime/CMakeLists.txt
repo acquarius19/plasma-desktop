@@ -1,5 +1,4 @@
 # KI18N Translation Domain for this library
-add_definitions(-DTRANSLATION_DOMAIN=\"kcmkclock\")
 ########### next target ###############
 
 set(kcm_clock_PART_SRCS dtime.cpp main.cpp)
@@ -9,6 +8,7 @@ ki18n_wrap_ui(kcm_clock_PART_SRCS dateandtime.ui)
 qt_add_dbus_interface(kcm_clock_PART_SRCS ${CMAKE_CURRENT_SOURCE_DIR}/timedated1.xml timedated_interface)
 
 add_library(kcm_clock MODULE ${kcm_clock_PART_SRCS})
+target_compile_definitions(kcm_clock PRIVATE TRANSLATION_DOMAIN="kcmkclock")
 kcmutils_generate_desktop_file(kcm_clock)
 
 add_subdirectory( ui )
@@ -27,5 +27,8 @@ target_link_libraries(kcm_clock
     KF6::Svg
     KF6::AuthCore
     PolkitQt6-1::Core
+
+    /usr/lib64/libKF6I18nQml.so
 )
 install(TARGETS kcm_clock  DESTINATION ${KDE_INSTALL_PLUGINDIR}/plasma/kcms/systemsettings_qwidgets )
+target_include_directories(kcm_clock PRIVATE /usr/include/KF6/KI18nQml)

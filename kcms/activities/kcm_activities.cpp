@@ -96,7 +96,5 @@ void ActivitiesModule::handleArgument(const QString &argument)
         configureActivity(argument);
     }
 }
-
-#include "kcm_activities.moc"
-
 #include "moc_kcm_activities.cpp"
+#include "kcm_activities.moc"

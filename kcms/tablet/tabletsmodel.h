@@ -18,6 +18,8 @@ extern "C" {
 #include <libwacom/libwacom.h>
 }
 
+#include <QDBusMessage>
+
 struct TabletDevice {
     QString deviceGroup;
     KWinDevices::InputDevice *padDevice = nullptr;

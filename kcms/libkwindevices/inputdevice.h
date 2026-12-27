@@ -7,10 +7,13 @@
 
 #pragma once
 
+#if defined(HAVE_KWIN_INPUTDEVICE_INTERFACE) && HAVE_KWIN_INPUTDEVICE_INTERFACE
 #include "InputDevice_interface.h"
+#endif
 
 #include <QMatrix4x4>
 #include <QObject>
+#include <QMetaProperty>
 #include <QString>
 
 #include <optional>
@@ -270,6 +273,12 @@ protected:
     friend class ::InputDeviceTest;
 
 private:
+#if defined(HAVE_KWIN_INPUTDEVICE_INTERFACE) && HAVE_KWIN_INPUTDEVICE_INTERFACE
+#define KWIN_IFACE_MEM(member) KWIN_IFACE_MEM(member)
+#else
+#define KWIN_IFACE_MEM(member) nullptr
+#endif
+    #if defined(HAVE_KWIN_INPUTDEVICE_INTERFACE) && HAVE_KWIN_INPUTDEVICE_INTERFACE
     template<typename T>
     struct Prop {
         typedef T (OrgKdeKWinInputDeviceInterface::*ValueFunction)() const;
@@ -391,6 +400,23 @@ private:
         mutable std::optional<T> m_configValue;
         mutable std::optional<T> m_value;
     };
+#else
+    template<typename T>
+    struct Prop {
+        explicit Prop(InputDevice *, const char * = nullptr) {}
+        template<typename F1, typename F2, typename S>
+        Prop(InputDevice *, const char *, F1, F2, S) {}
+        T value() const { return T{}; }
+        T defaultValue() const { return T{}; }
+        bool isSupported() const { return false; }
+        bool isDefaults() const { return true; }
+        void set(const T &) {}
+        void resetFromDefaults() {}
+        bool changed() const { return false; }
+        void resetFromSaved() {}
+        void save() {}
+    };
+#endif
 
     //
     // general
@@ -400,37 +426,37 @@ private:
 
     Prop<bool> m_leftHanded = Prop<bool>(this,
                                          "leftHanded",
-                                         &OrgKdeKWinInputDeviceInterface::leftHandedEnabledByDefault,
-                                         &OrgKdeKWinInputDeviceInterface::supportsLeftHanded,
+                                         KWIN_IFACE_MEM(leftHandedEnabledByDefault),
+                                         KWIN_IFACE_MEM(supportsLeftHanded),
                                          &InputDevice::leftHandedChanged);
     Prop<int> m_orientation =
-        Prop<int>(this, "orientationDBus", nullptr, &OrgKdeKWinInputDeviceInterface::supportsCalibrationMatrix, &InputDevice::orientationChanged);
-    Prop<bool> m_enabled = Prop<bool>(this, "enabled", &OrgKdeKWinInputDeviceInterface::enabledByDefault, nullptr, &InputDevice::enabledChanged);
+        Prop<int>(this, "orientationDBus", nullptr, KWIN_IFACE_MEM(supportsCalibrationMatrix), &InputDevice::orientationChanged);
+    Prop<bool> m_enabled = Prop<bool>(this, "enabled", KWIN_IFACE_MEM(enabledByDefault), nullptr, &InputDevice::enabledChanged);
 
     Prop<QString> m_outputName = Prop<QString>(this, "outputName", nullptr, nullptr, &InputDevice::outputNameChanged);
     Prop<QRectF> m_outputArea = Prop<QRectF>(this,
                                              "outputArea",
-                                             &OrgKdeKWinInputDeviceInterface::defaultOutputArea,
-                                             &OrgKdeKWinInputDeviceInterface::supportsOutputArea,
+                                             KWIN_IFACE_MEM(defaultOutputArea),
+                                             KWIN_IFACE_MEM(supportsOutputArea),
                                              &InputDevice::outputAreaChanged);
     Prop<QRectF> m_inputArea = Prop<QRectF>(this,
                                             "inputArea",
-                                            &OrgKdeKWinInputDeviceInterface::defaultInputArea,
-                                            &OrgKdeKWinInputDeviceInterface::supportsInputArea,
+                                            KWIN_IFACE_MEM(defaultInputArea),
+                                            KWIN_IFACE_MEM(supportsInputArea),
                                             &InputDevice::inputAreaChanged);
     Prop<bool> m_relative = Prop<bool>(this, "tabletToolIsRelative", nullptr, nullptr, &InputDevice::relativeChanged);
 
     Prop<bool> m_mapToWorkspace =
-        Prop<bool>(this, "mapToWorkspace", &OrgKdeKWinInputDeviceInterface::defaultMapToWorkspace, nullptr, &InputDevice::mapToWorkspaceChanged);
+        Prop<bool>(this, "mapToWorkspace", KWIN_IFACE_MEM(defaultMapToWorkspace), nullptr, &InputDevice::mapToWorkspaceChanged);
 
     Prop<QString> m_calibrationMatrix = Prop<QString>(this,
                                                       "calibrationMatrix",
-                                                      &OrgKdeKWinInputDeviceInterface::defaultCalibrationMatrix,
-                                                      &OrgKdeKWinInputDeviceInterface::supportsCalibrationMatrix,
+                                                      KWIN_IFACE_MEM(defaultCalibrationMatrix),
+                                                      KWIN_IFACE_MEM(supportsCalibrationMatrix),
                                                       &InputDevice::calibrationMatrixChanged);
 
     Prop<QString> m_pressureCurve =
-        Prop<QString>(this, "pressureCurve", &OrgKdeKWinInputDeviceInterface::defaultPressureCurve, nullptr, &InputDevice::pressureCurveChanged);
+        Prop<QString>(this, "pressureCurve", KWIN_IFACE_MEM(defaultPressureCurve), nullptr, &InputDevice::pressureCurveChanged);
 
     Prop<quint32> m_tabletPadButtonCount = Prop<quint32>(this, "tabletPadButtonCount");
     Prop<quint32> m_tabletPadDialCount = Prop<quint32>(this, "tabletPadDialCount");
@@ -440,13 +466,13 @@ private:
 
     Prop<double> m_pressureRangeMin = Prop<double>(this,
                                                    "pressureRangeMin",
-                                                   &OrgKdeKWinInputDeviceInterface::defaultPressureRangeMin,
-                                                   &OrgKdeKWinInputDeviceInterface::supportsPressureRange,
+                                                   KWIN_IFACE_MEM(defaultPressureRangeMin),
+                                                   KWIN_IFACE_MEM(supportsPressureRange),
                                                    &InputDevice::pressureRangeMinChanged);
     Prop<double> m_pressureRangeMax = Prop<double>(this,
                                                    "pressureRangeMax",
-                                                   &OrgKdeKWinInputDeviceInterface::defaultPressureRangeMax,
-                                                   &OrgKdeKWinInputDeviceInterface::supportsPressureRange,
+                                                   KWIN_IFACE_MEM(defaultPressureRangeMax),
+                                                   KWIN_IFACE_MEM(supportsPressureRange),
                                                    &InputDevice::pressureRangeMaxChanged);
 
     Prop<QString> m_deviceGroup = Prop<QString>(this, "deviceGroupId");
@@ -454,7 +480,9 @@ private:
     Prop<bool> m_tabletTool = Prop<bool>(this, "tabletTool");
     Prop<bool> m_isVirtual = Prop<bool>(this, "isVirtual");
 
+#if defined(HAVE_KWIN_INPUTDEVICE_INTERFACE) && HAVE_KWIN_INPUTDEVICE_INTERFACE
     std::unique_ptr<OrgKdeKWinInputDeviceInterface> m_iface;
+#endif
 };
 
 } // namespace KWinDevices

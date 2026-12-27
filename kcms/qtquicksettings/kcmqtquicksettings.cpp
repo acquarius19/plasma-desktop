@@ -27,7 +27,5 @@ KCMQtQuickSettingsModule::KCMQtQuickSettingsModule(QObject *parent, const KPlugi
 KCMQtQuickSettingsModule::~KCMQtQuickSettingsModule()
 {
 }
-
-#include "kcmqtquicksettings.moc"
-
 #include "moc_kcmqtquicksettings.cpp"
+#include "kcmqtquicksettings.moc"

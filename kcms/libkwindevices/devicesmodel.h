@@ -14,7 +14,7 @@
 
 namespace KWinDevices
 {
-class InputDevice;
+    class InputDevice;
 
 class DevicesModel : public QAbstractListModel
 {
@@ -40,7 +40,9 @@ public:
     QHash<int, QByteArray> roleNames() const override;
     QVariant data(const QModelIndex &index, int role) const override;
     int rowCount(const QModelIndex &parent) const override;
+#if defined(HAVE_KWIN_INPUTDEVICE_INTERFACE) && HAVE_KWIN_INPUTDEVICE_INTERFACE
     Q_SCRIPTABLE InputDevice *deviceAt(int row) const;
+#endif
 
     void load();
     void save();

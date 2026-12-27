@@ -88,7 +88,9 @@ void MostUsedModel::setResultModel(ResultModel *model)
         if (oldModel != sourceModel()) {
             ignoredKCMs.clear();
         }
+        beginFilterChange();
         invalidateFilter();
+        endFilterChange();
     };
 
     m_resultModel = model;
@@ -241,6 +243,6 @@ QAction *KCMLandingPage::kcmAction(const QString &storageId)
     }
     return nullptr;
 }
+#include "moc_landingpage.cpp"
 
 #include "landingpage.moc"
-#include "moc_landingpage.cpp"

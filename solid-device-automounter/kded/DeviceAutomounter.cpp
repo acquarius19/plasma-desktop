@@ -106,7 +106,6 @@ void DeviceAutomounter::deviceAdded(const QString &udi)
         }
     }
 }
+#include "moc_DeviceAutomounter.cpp"
 
 #include "DeviceAutomounter.moc"
-
-#include "moc_DeviceAutomounter.cpp"

@@ -379,7 +379,9 @@ void FolderModel::invalidateFilterIfComplete()
         return;
     }
 
+    beginFilterChange();
     invalidateFilter();
+    endFilterChange();
 }
 
 void FolderModel::newFileMenuItemCreationStarted(const QUrl &url)
@@ -2429,5 +2431,3 @@ bool FolderModel::isDeleteCommandShown()
     KConfigGroup cg(KSharedConfig::openConfig(), QStringLiteral("KDE"));
     return cg.readEntry("ShowDeleteCommand", false);
 }
-
-#include "foldermodel.moc"
